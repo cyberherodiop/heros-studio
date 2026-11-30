@@ -1,1 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diop — Réalisateur, Monteur & Motion Designer | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        'obsidian-card': '#121216',
+                        'obsidian-border': '#27272a',
+                        netflix: '#e50914',
+                        'netflix-hover': '#b20710',
+                        gold: '#eab308',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: #f4f4f5; }
+        .title-cinzel { font-family: 'Cinzel', serif; }
+        .glass-card { background: rgba(18, 18, 22, 0.75); backdrop-filter: blur(12px); }
+        .glow-red { box-shadow: 0 0 35px -10px rgba(229, 9, 20, 0.45); }
+    </style>
+</head>
+<body class="antialiased selection:bg-netflix selection:text-white">
 
+    <!-- Navigation minimale orientée recruteur -->
+    <header class="fixed top-0 w-full z-40 bg-obsidian/85 backdrop-blur-md border-b border-obsidian-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="title-cinzel text-lg sm:text-xl font-bold tracking-wider text-white">
+                DIOP <span class="text-gold text-xs font-sans uppercase tracking-widest ml-1">• Créateur Vidéo</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-gray-300">
+                <a href="#showreel" class="hover:text-gold transition">Showreel</a>
+                <a href="#projets" class="hover:text-gold transition">Réalisations</a>
+                <a href="#competences" class="hover:text-gold transition">Stack & Profil</a>
+              <a href="index.html" class="hidden sm:inline-block text-xs text-gray-400 hover:text-white transition">
+    ← Retour à l'accueil
+</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="assets/CV-Diop-Realisateur-Monteur-Motion.pdf" download class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-gold/50 text-gold hover:bg-gold hover:text-obsidian text-xs font-bold transition">
+                    ↓ Télécharger CV
+                </a>
+                <a href="#contact" class="px-4 py-2 rounded-lg bg-netflix hover:bg-netflix-hover text-white text-xs font-bold transition">
+                    Me contacter
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero & Showreel Principal -->
+    <section id="showreel" class="pt-28 pb-20 bg-gradient-to-b from-obsidian via-obsidian-card/30 to-obsidian">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-card border border-obsidian-border text-xs text-gray-300 mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Disponible pour postes CDI / CDD / Freelance — Île-de-France & Remote
+            </div>
+
+            <h1 class="title-cinzel text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                Réalisateur, Monteur & <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-yellow-200 to-gold">Motion Designer</span>
+            </h1>
+            <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
+                De la captation à l'animation finale, je conçois des vidéos rythmées qui captent l'attention et servent un objectif précis. Une image juste, un montage nerveux et du motion design sur mesure.
+            </p>
+
+            <!-- Lecteur Showreel Principal -->
+            <div class="mt-10 relative max-w-4xl mx-auto rounded-3xl overflow-hidden border border-netflix/40 glow-red shadow-2xl bg-black aspect-video group">
+                <video id="mainShowreel" poster="assets/poster-showreel-diop.jpg" preload="metadata" playsinline class="w-full h-full object-cover">
+                    <source src="assets/presentation-diop-motion.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <div id="showreelOverlay" class="absolute inset-0 bg-black/55 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-pointer transition-opacity duration-300 group-hover:bg-black/40">
+                    <button type="button" aria-label="Lire le showreel" class="w-20 h-20 rounded-full bg-netflix hover:bg-netflix-hover text-white flex items-center justify-center shadow-2xl glow-red transition-transform duration-300 group-hover:scale-110">
+                        <svg class="w-9 h-9 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                    <span class="mt-4 px-4 py-1.5 rounded-full bg-obsidian/90 border border-gold/40 text-gold text-xs font-bold uppercase tracking-wider">
+                        ▶ Voir le Showreel (0:35 • Avec le son)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Galerie de Projets Filtrable -->
+    <section id="projets" class="py-20 border-t border-obsidian-border/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-gold text-xs font-bold uppercase tracking-widest">Sélection de travaux</span>
+                    <h2 class="title-cinzel text-3xl font-bold text-white mt-1">Projets & Études de cas</h2>
+                </div>
+
+                <!-- Boutons de filtre -->
+                <div class="flex flex-wrap gap-2" id="filterButtons">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-netflix text-white transition">
+                        Tous les projets
+                    </button>
+                    <button data-filter="realisation" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-obsidian-card border border-obsidian-border text-gray-300 hover:border-gold transition">
+                        Réalisation
+                    </button>
+                    <button data-filter="montage" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-obsidian-card border border-obsidian-border text-gray-300 hover:border-gold transition">
+                        Montage
+                    </button>
+                    <button data-filter="motion" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-obsidian-card border border-obsidian-border text-gray-300 hover:border-gold transition">
+                        Motion Design
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille de projets -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+
+                <!-- Projet 1 : Motion Design -->
+                <article class="project-card group rounded-2xl overflow-hidden bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-all flex flex-col" data-category="motion montage">
+                    <div class="relative aspect-video bg-black overflow-hidden cursor-pointer open-modal"
+                         data-video="assets/projet-motion-1.mp4"
+                         data-title="Identité & Habillage Dynamique"
+                         data-role="Motion Designer & Monteur"
+                         data-tools="After Effects • Illustrator • Premiere Pro"
+                         data-desc="Conception d'animations typographiques, transitions rythmées et habillage graphique pour dynamiser un message corporate.">
+                        <img src="assets/thumb-motion-1.jpg" alt="Projet Motion Design" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="w-12 h-12 rounded-full bg-netflix text-white flex items-center justify-center shadow-lg">▶</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/90 border border-gold/40 text-gold text-[10px] font-bold uppercase">
+                            Motion Design
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-white font-bold text-base group-hover:text-gold transition">Identité & Habillage Dynamique</h3>
+                            <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                                Animation de données clés, transitions fluides et sound design percutant pour maximiser la rétention dès les premières secondes.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-obsidian-border flex items-center justify-between text-[11px] text-gray-400">
+                            <span>After Effects • Premiere</span>
+                            <button type="button" class="text-gold font-semibold hover:underline open-modal"
+                                data-video="assets/projet-motion-1.mp4"
+                                data-title="Identité & Habillage Dynamique"
+                                data-role="Motion Designer & Monteur"
+                                data-tools="After Effects • Illustrator • Premiere Pro"
+                                data-desc="Conception d'animations typographiques, transitions rythmées et habillage graphique pour dynamiser un message corporate.">
+                                Voir la vidéo →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 2 : Réalisation & Montage -->
+                <article class="project-card group rounded-2xl overflow-hidden bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-all flex flex-col" data-category="realisation montage">
+                    <div class="relative aspect-video bg-black overflow-hidden cursor-pointer open-modal"
+                         data-video="assets/projet-real-1.mp4"
+                         data-title="Vidéo de Présentation B2B / VSL"
+                         data-role="Réalisateur, Cadreur & Monteur"
+                         data-tools="Premiere Pro • DaVinci Resolve • Prise de son"
+                         data-desc="Écriture du script, mise en scène, cadrage, éclairage interview et montage rythmé orienté conversion.">
+                        <img src="assets/thumb-real-1.jpg" alt="Projet Réalisation B2B" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="w-12 h-12 rounded-full bg-netflix text-white flex items-center justify-center shadow-lg">▶</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/90 border border-netflix/50 text-white text-[10px] font-bold uppercase">
+                            Réalisation • Montage
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-white font-bold text-base group-hover:text-gold transition">Vidéo de Présentation B2B / VSL</h3>
+                            <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                                De la préparation du tournage à l'étalonnage : mise en valeur d'une expertise métier avec un storytelling clair et engageant.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-obsidian-border flex items-center justify-between text-[11px] text-gray-400">
+                            <span>Réalisation • Étalonnage</span>
+                            <button type="button" class="text-gold font-semibold hover:underline open-modal"
+                                data-video="assets/projet-real-1.mp4"
+                                data-title="Vidéo de Présentation B2B / VSL"
+                                data-role="Réalisateur, Cadreur & Monteur"
+                                data-tools="Premiere Pro • DaVinci Resolve • Prise de son"
+                                data-desc="Écriture du script, mise en scène, cadrage, éclairage interview et montage rythmé orienté conversion.">
+                                Voir la vidéo →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet 3 : Montage & Motion -->
+                <article class="project-card group rounded-2xl overflow-hidden bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-all flex flex-col" data-category="montage motion">
+                    <div class="relative aspect-video bg-black overflow-hidden cursor-pointer open-modal"
+                         data-video="assets/projet-montage-1.mp4"
+                         data-title="Format Court Nerveux & Rétention"
+                         data-role="Monteur & Motion Designer"
+                         data-tools="Premiere Pro • After Effects • Sound Design"
+                         data-desc="Montage dynamique pensé pour les réseaux sociaux et campagnes d'acquisition : cut précis, sous-titrage animé et inserts graphiques.">
+                        <img src="assets/thumb-montage-1.jpg" alt="Projet Montage Dynamique" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="w-12 h-12 rounded-full bg-netflix text-white flex items-center justify-center shadow-lg">▶</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/90 border border-gold/40 text-gold text-[10px] font-bold uppercase">
+                            Montage • Motion
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-white font-bold text-base group-hover:text-gold transition">Format Court Nerveux & Rétention</h3>
+                            <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                                Rythme soutenu, habillage typographique et travail précis sur le mixage audio pour maintenir l'attention jusqu'au call-to-action.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-obsidian-border flex items-center justify-between text-[11px] text-gray-400">
+                            <span>Montage • Sound Design</span>
+                            <button type="button" class="text-gold font-semibold hover:underline open-modal"
+                                data-video="assets/projet-montage-1.mp4"
+                                data-title="Format Court Nerveux & Rétention"
+                                data-role="Monteur & Motion Designer"
+                                data-tools="Premiere Pro • After Effects • Sound Design"
+                                data-desc="Montage dynamique pensé pour les réseaux sociaux et campagnes d'acquisition : cut précis, sous-titrage animé et inserts graphiques.">
+                                Voir la vidéo →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Compétences & Outils (Ce que recherchent les recruteurs) -->
+    <section id="competences" class="py-20 bg-obsidian-card/30 border-t border-obsidian-border/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">Savoir-faire & Pipeline</span>
+                <h2 class="title-cinzel text-3xl font-bold text-white mt-1">Une maîtrise complète de la chaîne vidéo</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-obsidian border border-obsidian-border">
+                    <span class="text-netflix font-bold text-xs uppercase tracking-wider">01 • Tournage</span>
+                    <h3 class="text-white font-bold text-lg mt-1 mb-3">Réalisation & Captation</h3>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li>• Écriture de scripts, découpage technique et storyboard</li>
+                        <li>• Direction d'interviews et mise en scène face caméra</li>
+                        <li>• Gestion lumière (3 points) et prise de son propre</li>
+                        <li>• Maîtrise des boîtiers cinéma / hybrides & optiques</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-obsidian border border-obsidian-border">
+                    <span class="text-gold font-bold text-xs uppercase tracking-wider">02 • Post-production</span>
+                    <h3 class="text-white font-bold text-lg mt-1 mb-3">Montage & Étalonnage</h3>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li>• Montage narratif, corporate, publicitaire et formats courts</li>
+                        <li>• Étalonnage colorimétrique et harmonisation des plans</li>
+                        <li>• Sound design, nettoyage voix et mixage audio</li>
+                        <li>• <strong class="text-gray-200">Outils :</strong> Adobe Premiere Pro, DaVinci Resolve</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-obsidian border border-obsidian-border">
+                    <span class="text-gold font-bold text-xs uppercase tracking-wider">03 • Animation</span>
+                    <h3 class="text-white font-bold text-lg mt-1 mb-3">Motion Design 2D</h3>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li>• Animation de logos, titres cinétiques et lower thirds</li>
+                        <li>• Infographies animées et vulgarisation de données</li>
+                        <li>• Habillage complet de chaînes et identités visuelles</li>
+                        <li>• <strong class="text-gray-200">Outils :</strong> After Effects, Illustrator, Photoshop</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Contact & Candidature -->
+    <section id="contact" class="py-20 border-t border-obsidian-border/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="p-8 sm:p-12 rounded-3xl glass-card border border-netflix/30 glow-red">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">Recrutement & Collaborations</span>
+                <h2 class="title-cinzel text-3xl sm:text-4xl font-bold text-white mt-2">On tourne votre prochain projet ?</h2>
+                <p class="text-gray-400 text-sm max-w-xl mx-auto mt-3 leading-relaxed">
+                    Vous recherchez un profil polyvalent capable de gérer un tournage, d'assurer un montage nerveux et d'apporter une vraie plus-value en motion design ? Échangeons autour de vos besoins.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="mailto:contact@herosfilms.fr?subject=Opportunit%C3%A9%20R%C3%A9alisateur%20/%20Monteur%20/%20Motion%20Designer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-netflix hover:bg-netflix-hover text-white text-sm font-bold transition glow-red">
+                        ✉ Envoyer un e-mail
+                    </a>
+                    <a href="assets/CV-Diop-Realisateur-Monteur-Motion.pdf" download class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-obsidian border border-gold/50 text-gold hover:bg-gold hover:text-obsidian text-sm font-bold transition">
+                        ↓ Télécharger mon CV (PDF)
+                    </a>
+                </div>
+
+                <p class="text-xs text-gray-500 mt-6">
+                    Basé à Carrières-sous-Poissy (78) • Mobile Île-de-France & Télétravail
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modale Vidéo pour la lecture des projets -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="relative w-full max-w-4xl bg-obsidian-card border border-obsidian-border rounded-2xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-obsidian-border">
+                <div>
+                    <h3 id="modalTitle" class="text-white font-bold text-base">Titre du projet</h3>
+                    <p id="modalRole" class="text-gold text-xs">Rôle</p>
+                </div>
+                <button id="closeModal" type="button" class="text-gray-400 hover:text-white text-2xl leading-none px-2">&times;</button>
+            </div>
+            <div class="aspect-video bg-black">
+                <video id="modalVideo" controls playsinline class="w-full h-full object-contain"></video>
+            </div>
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-gray-300">
+                <p id="modalDesc" class="max-w-2xl leading-relaxed"></p>
+                <span id="modalTools" class="px-3 py-1.5 rounded-lg bg-obsidian border border-obsidian-border text-gold font-semibold shrink-0"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Lecture Showreel principal avec son au clic
+            const mainShowreel = document.getElementById('mainShowreel');
+            const showreelOverlay = document.getElementById('showreelOverlay');
+
+            if (mainShowreel && showreelOverlay) {
+                showreelOverlay.addEventListener('click', () => {
+                    showreelOverlay.style.opacity = '0';
+                    setTimeout(() => showreelOverlay.style.display = 'none', 300);
+                    mainShowreel.controls = true;
+                    mainShowreel.muted = false;
+                    mainShowreel.play();
+                });
+            }
+
+            // 2. Filtres par compétence
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-netflix', 'text-white');
+                        b.classList.add('bg-obsidian-card', 'border', 'border-obsidian-border', 'text-gray-300');
+                    });
+                    btn.classList.add('bg-netflix', 'text-white');
+                    btn.classList.remove('bg-obsidian-card', 'border', 'border-obsidian-border', 'text-gray-300');
+
+                    const filter = btn.getAttribute('data-filter');
+                    projectCards.forEach(card => {
+                        const categories = card.getAttribute('data-category');
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 3. Modale vidéo des projets
+            const modal = document.getElementById('videoModal');
+            const modalVideo = document.getElementById('modalVideo');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalRole = document.getElementById('modalRole');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalTools = document.getElementById('modalTools');
+            const closeModal = document.getElementById('closeModal');
+
+            document.querySelectorAll('.open-modal').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    if (mainShowreel && !mainShowreel.paused) mainShowreel.pause();
+                    modalVideo.src = trigger.getAttribute('data-video');
+                    modalTitle.textContent = trigger.getAttribute('data-title');
+                    modalRole.textContent = trigger.getAttribute('data-role');
+                    modalDesc.textContent = trigger.getAttribute('data-desc');
+                    modalTools.textContent = trigger.getAttribute('data-tools');
+                    modal.classList.remove('hidden');
+                    modalVideo.play();
+                });
+            });
+
+            const hideModal = () => {
+                modalVideo.pause();
+                modalVideo.src = '';
+                modal.classList.add('hidden');
+            };
+
+            closeModal.addEventListener('click', hideModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) hideModal();
+            });
+        });
+    </script>
+</body>
+</html>
